@@ -1,0 +1,1 @@
+- PUB_SUB 패턴을 구현할 경우 SUB단에서 socket.subscribe("".getBytes()); 코드를 반드시 작성한 뒤, recvStr으로 받아야 한다.
