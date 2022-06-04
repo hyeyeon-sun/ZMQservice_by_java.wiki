@@ -35,3 +35,18 @@
   * timeout 값을 사용하여 폴링 호출을 실행한다.
   * 파라미터 : 시간제한을 나타내며, -1이면 이벤트가 발생할 때까지 무기한으로 기다리며, 0이면 즉시 반환된다. 그렇지 않을 경우 지정된 시간동안 대기하고, 시간이 됐을 때 값을 반환한다.
   * 리턴값 : poll()로 신호를 받은 객체의 수
+
+## python ZMQ recv multipart vs java ZMQ recv multipart
+### python recv multipart 메서드
+* class zmq.Socket `recv_multipart(flags: int = 0, copy: bool = True, track: bool = False) -> Union[List[zmq.sugar.frame.Frame], List[bytes]]`
+  * 리턴값 : 멀티파트 메시지의 프레임 목록을 return한다.
+
+
+
+### java recv multipart 메서드
+* ZMsg class : zmq 소켓을 통해 멀티파트 메시지를 보내고 받는 메서드를 제공한다.Zmsg 메시지는 0개 이상의 ZFrame 개체로 구성된다.
+
+* class ZMsg `public static zMsg recvMsg(ZMQ.Socket socket)`
+  * 소켓에서 메시지를 수신하고 ZMsg 개체를 반환하거나, recv가 중단된 경우에는 NULL을 반환한다. 
+  * 입력값 : ZMQ.socket
+  * 리턴값 : ZMsg 개체, 중단된 경우 null
