@@ -24,14 +24,20 @@
 
 ### python poll 메서드
 
-* `zmq.Poller.poll(timeout: Optional[int] = None) -> List[Tuple[Any, int]]`
+* **class zmq.Poller** `poll(timeout: Optional[int] = None) -> List[Tuple[Any, int]]`
   * poller에 연결된 소켓 중 처리할 이벤트가 하나라도 있으면 즉시 값을 반환하고, 아무 이벤트가 없지만 타임아웃 밀리초가 모두 경과되었을 때도 값을 반환한다.
   * 매개변수 : timeout(int) 시간 제한을 나타내며, None이면 무한대로 기다림을 의미한다.
   * 리턴값 : (소켓, 이벤트)로 된 튜플을 반환한다. `events = dict(poller.poll())`명령어로도 호출할 수 있으며, 이 경우 (소켓 , 이벤트) 구조의 튜플로된 dictionary를 만들 수 있다.
 
+* **class zmq.Socket** `poll(timeout=None, flags=PollEvent.PILLIN) -> int`
+  * socket에 이벤트가 일어나면 알려준다. Poller 객체로는 여러개를 한번에 기다릴 수 있고, Socket의 메소드로는 하나를 기다릴 수 있다.
+  * 파라미터 : timeout(int) - 이벤트를 얼마나 기다릴지 나타낸다. None일 경우 영원히 기다린다.
+  * 리턴값 : event_mask - (POLLIN, POLLOUT)으로 구성된 event_mask를 반환한다. 이벤트 없이 타임아웃이 일어났으면 0를 반환한다.
+  * 리턴 타입 : int
+
 ### java poll 메서드
 
-* Class ZPoller `protected int poll(long timeout)`
+* **Class ZPoller** `protected int poll(long timeout)`
   * timeout 값을 사용하여 폴링 호출을 실행한다.
   * 파라미터 : 시간제한을 나타내며, -1이면 이벤트가 발생할 때까지 무기한으로 기다리며, 0이면 즉시 반환된다. 그렇지 않을 경우 지정된 시간동안 대기하고, 시간이 됐을 때 값을 반환한다.
   * 리턴값 : poll()로 신호를 받은 객체의 수
